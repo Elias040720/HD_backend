@@ -18,15 +18,16 @@ public class AccountServiceSupport {
     private final PasswordEncoder passwordEncoder;
 
     public Usuario createUsuario(String correo, String contrasenia, RolUsuario rol, Boolean habilitado) {
+        String normalizedEmail = normalizeEmail(correo);
         if (!StringUtils.hasText(contrasenia)) {
             throw new BadRequestException("La contrasenia es obligatoria para la creacion");
         }
-        if (usuarioRepository.existsByCorreo(correo)) {
+        if (usuarioRepository.existsByCorreoIgnoreCase(normalizedEmail)) {
             throw new DuplicateResourceException("Ya existe un usuario con el correo indicado");
         }
 
         Usuario usuario = new Usuario();
-        usuario.setCorreo(correo);
+        usuario.setCorreo(normalizedEmail);
         usuario.setContraseniaHash(passwordEncoder.encode(contrasenia));
         usuario.setRol(rol);
         usuario.setHabilitado(habilitado == null ? Boolean.TRUE : habilitado);
@@ -34,11 +35,12 @@ public class AccountServiceSupport {
     }
 
     public Usuario updateUsuario(Usuario usuario, String correo, String contrasenia, Boolean habilitado) {
-        if (usuarioRepository.existsByCorreoAndIdUsuarioNot(correo, usuario.getIdUsuario())) {
+        String normalizedEmail = normalizeEmail(correo);
+        if (usuarioRepository.existsByCorreoIgnoreCaseAndIdUsuarioNot(normalizedEmail, usuario.getIdUsuario())) {
             throw new DuplicateResourceException("Ya existe un usuario con el correo indicado");
         }
 
-        usuario.setCorreo(correo);
+        usuario.setCorreo(normalizedEmail);
         if (StringUtils.hasText(contrasenia)) {
             usuario.setContraseniaHash(passwordEncoder.encode(contrasenia));
         }
@@ -46,5 +48,9 @@ public class AccountServiceSupport {
             usuario.setHabilitado(habilitado);
         }
         return usuarioRepository.save(usuario);
+    }
+
+    public String normalizeEmail(String correo) {
+        return correo == null ? "" : correo.trim().toLowerCase();
     }
 }

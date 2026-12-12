@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
@@ -17,10 +18,17 @@ import java.time.LocalDateTime;
         "notas",
         "estado",
         "fechaProgramada",
+        "duracionMinutos",
+        "fechaLlegada",
         "idUsuarioRecepcionista",
         "idServicio",
+        "servicioNombre",
+        "servicioPrecio",
         "idMascota",
-        "idUsuarioVeterinario"
+        "mascotaNombre",
+        "clienteNombre",
+        "idUsuarioVeterinario",
+        "veterinarioNombre"
 })
 public class CitaResponse {
 
@@ -29,8 +37,15 @@ public class CitaResponse {
     private String notas;
     private EstadoCita estado;
     private LocalDateTime fechaProgramada;
+    private Integer duracionMinutos;
+    private LocalDateTime fechaLlegada;
     private Long idUsuarioRecepcionista;
     private Long idServicio;
+    private String servicioNombre;
+    private BigDecimal servicioPrecio;
     private Long idMascota;
+    private String mascotaNombre;
+    private String clienteNombre;
     private Long idUsuarioVeterinario;
+    private String veterinarioNombre;
 }

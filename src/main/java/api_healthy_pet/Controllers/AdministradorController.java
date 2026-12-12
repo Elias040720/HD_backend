@@ -1,7 +1,9 @@
 package api_healthy_pet.Controllers;
 
+import api_healthy_pet.Configuration.AuthorizeRoles;
 import api_healthy_pet.DTOs.request.AdministradorRequest;
 import api_healthy_pet.DTOs.response.AdministradorResponse;
+import api_healthy_pet.Enums.RolUsuario;
 import api_healthy_pet.Services.AdministradorService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -22,6 +24,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/administradores")
 @RequiredArgsConstructor
+@AuthorizeRoles(RolUsuario.ADMIN)
 @PreAuthorize("hasRole('ADMIN')")
 @Tag(name = "Administradores")
 public class AdministradorController {

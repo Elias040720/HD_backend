@@ -20,21 +20,24 @@ public class SwaggerConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("HealthyPets API")
-                        .description("API REST para la veterinaria HealthyPets")
+                        .description("API REST con RBAC (ADMIN, RECEPCIONISTA, VETERINARIO) para la veterinaria HealthyPets")
                         .version("v1"))
                 .tags(List.of(
-                        new Tag().name("Auth").description("Autenticacion"),
-                        new Tag().name("Usuarios").description("Gestion de usuarios"),
+                        new Tag().name("Auth").description("Autenticacion, sesion y perfil"),
+                        new Tag().name("Dashboards").description("Resumen operativo por rol"),
+                        new Tag().name("Usuarios").description("Gestion de cuentas y personal"),
                         new Tag().name("Administradores").description("Gestion de administradores"),
-                        new Tag().name("Veterinarios").description("Gestion de veterinarios"),
+                        new Tag().name("Veterinarios").description("Gestion de veterinarios y disponibilidad"),
                         new Tag().name("Recepcionistas").description("Gestion de recepcionistas"),
-                        new Tag().name("Clientes").description("Gestion de clientes"),
-                        new Tag().name("Servicios").description("Gestion de servicios"),
+                        new Tag().name("Clientes").description("Gestion de clientes/propietarios"),
+                        new Tag().name("Servicios").description("Catalogo de servicios"),
+                        new Tag().name("Vacunas").description("Catalogo de vacunas"),
                         new Tag().name("Mascotas").description("Gestion de mascotas"),
-                        new Tag().name("Citas").description("Gestion de citas"),
-                        new Tag().name("Registros Medicos").description("Gestion de registros medicos"),
-                        new Tag().name("Recetas").description("Gestion de recetas"),
-                        new Tag().name("Items Receta").description("Gestion de items de receta")
+                        new Tag().name("Citas").description("Agenda, estados y citas"),
+                        new Tag().name("Registros Medicos").description("Atencion clinica e historial"),
+                        new Tag().name("Recetas").description("Gestion de recetas medicas"),
+                        new Tag().name("Items Receta").description("Medicamentos e indicaciones de receta"),
+                        new Tag().name("Vacunaciones").description("Registro de vacunaciones aplicadas")
                 ))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new Components()

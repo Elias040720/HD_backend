@@ -9,5 +9,6 @@ import org.mapstruct.Mapping;
 public interface RecetaMapper {
 
     @Mapping(target = "idRegistroMedico", source = "registroMedico.idRegistroMedico")
+    @Mapping(target = "items", ignore = true)
     RecetaResponse toResponse(Receta receta);
 }

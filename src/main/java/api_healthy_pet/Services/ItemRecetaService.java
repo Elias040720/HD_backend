@@ -52,11 +52,20 @@ public class ItemRecetaService {
     @Transactional
     public ItemRecetaResponse update(Long idItemReceta, ItemRecetaRequest request) {
         ItemReceta itemReceta = getItemReceta(idItemReceta);
+        registroMedicoService.validateWriteAccess(itemReceta.getReceta().getRegistroMedico());
+
         Receta receta = recetaService.getReceta(request.getIdReceta());
         registroMedicoService.validateWriteAccess(receta.getRegistroMedico());
 
         applyRequest(itemReceta, request, receta);
         return itemRecetaMapper.toResponse(itemRecetaRepository.save(itemReceta));
+    }
+
+    @Transactional
+    public void delete(Long idItemReceta) {
+        ItemReceta itemReceta = getItemReceta(idItemReceta);
+        registroMedicoService.validateWriteAccess(itemReceta.getReceta().getRegistroMedico());
+        itemRecetaRepository.delete(itemReceta);
     }
 
     public List<ItemRecetaResponse> findByReceta(Long idReceta) {
@@ -76,7 +85,7 @@ public class ItemRecetaService {
 
     private void applyRequest(ItemReceta itemReceta, ItemRecetaRequest request, Receta receta) {
         itemReceta.setReceta(receta);
-        itemReceta.setMedicamento(request.getMedicamento());
+        itemReceta.setMedicamento(request.getMedicamento().trim());
         itemReceta.setCantidad(request.getCantidad());
         itemReceta.setDosis(request.getDosis());
         itemReceta.setIndicaciones(request.getIndicaciones());

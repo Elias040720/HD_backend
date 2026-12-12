@@ -1,8 +1,12 @@
 package api_healthy_pet.Controllers;
 
+import api_healthy_pet.Configuration.AuthorizeRoles;
 import api_healthy_pet.DTOs.request.RegistroMedicoRequest;
+import api_healthy_pet.DTOs.response.HistorialClinicoMascotaResponse;
 import api_healthy_pet.DTOs.response.RegistroMedicoResponse;
+import api_healthy_pet.Enums.RolUsuario;
 import api_healthy_pet.Services.RegistroMedicoService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,24 +32,28 @@ public class RegistroMedicoController {
     private final RegistroMedicoService registroMedicoService;
 
     @GetMapping("/registros-medicos")
-    @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO','CLIENTE')")
+    @AuthorizeRoles({RolUsuario.ADMIN, RolUsuario.VETERINARIO})
+    @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO')")
     public ResponseEntity<List<RegistroMedicoResponse>> findAll() {
         return ResponseEntity.ok(registroMedicoService.findAll());
     }
 
     @GetMapping("/registros-medicos/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO','CLIENTE')")
+    @AuthorizeRoles({RolUsuario.ADMIN, RolUsuario.VETERINARIO})
+    @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO')")
     public ResponseEntity<RegistroMedicoResponse> findById(@PathVariable Long id) {
         return ResponseEntity.ok(registroMedicoService.findById(id));
     }
 
     @PostMapping("/registros-medicos")
+    @AuthorizeRoles({RolUsuario.ADMIN, RolUsuario.VETERINARIO})
     @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO')")
     public ResponseEntity<RegistroMedicoResponse> create(@Valid @RequestBody RegistroMedicoRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(registroMedicoService.create(request));
     }
 
     @PutMapping("/registros-medicos/{id}")
+    @AuthorizeRoles({RolUsuario.ADMIN, RolUsuario.VETERINARIO})
     @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO')")
     public ResponseEntity<RegistroMedicoResponse> update(
             @PathVariable Long id,
@@ -55,8 +63,24 @@ public class RegistroMedicoController {
     }
 
     @GetMapping("/citas/{idCita}/registro-medico")
-    @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO','CLIENTE')")
+    @AuthorizeRoles({RolUsuario.ADMIN, RolUsuario.VETERINARIO})
+    @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO')")
     public ResponseEntity<RegistroMedicoResponse> findByCita(@PathVariable Long idCita) {
         return ResponseEntity.ok(registroMedicoService.findByCita(idCita));
+    }
+
+    @GetMapping("/mascotas/{idMascota}/registros-medicos")
+    @AuthorizeRoles({RolUsuario.ADMIN, RolUsuario.VETERINARIO})
+    @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO')")
+    public ResponseEntity<List<RegistroMedicoResponse>> findByMascota(@PathVariable Long idMascota) {
+        return ResponseEntity.ok(registroMedicoService.findByMascota(idMascota));
+    }
+
+    @GetMapping("/mascotas/{idMascota}/historial-clinico")
+    @AuthorizeRoles({RolUsuario.ADMIN, RolUsuario.VETERINARIO})
+    @PreAuthorize("hasAnyRole('ADMIN','VETERINARIO')")
+    @Operation(summary = "Consultar historial clinico completo de una mascota (consultas, recetas y vacunaciones)")
+    public ResponseEntity<HistorialClinicoMascotaResponse> getHistorialClinico(@PathVariable Long idMascota) {
+        return ResponseEntity.ok(registroMedicoService.getHistorialClinicoMascota(idMascota));
     }
 }

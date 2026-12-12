@@ -9,11 +9,14 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@JsonPropertyOrder({"idUsuario", "correo", "rol", "habilitado"})
+@JsonPropertyOrder({"idUsuario", "correo", "rol", "habilitado", "nombres", "apellidos", "telefono"})
 public class UsuarioResponse {
 
     private Long idUsuario;
     private String correo;
     private RolUsuario rol;
     private Boolean habilitado;
+    private String nombres;
+    private String apellidos;
+    private String telefono;
 }

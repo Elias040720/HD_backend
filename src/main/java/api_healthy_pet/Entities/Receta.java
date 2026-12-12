@@ -37,4 +37,7 @@ public class Receta {
 
     @Column(name = "fecha_emision", nullable = false)
     private LocalDateTime fechaEmision;
+
+    @Column(name = "indicaciones_generales", length = 2000)
+    private String indicacionesGenerales;
 }

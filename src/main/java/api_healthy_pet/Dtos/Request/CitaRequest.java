@@ -1,6 +1,7 @@
 package api_healthy_pet.DTOs.request;
 
-import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -20,10 +21,12 @@ public class CitaRequest {
     private String notas;
 
     @NotNull(message = "La fecha programada es obligatoria")
-    @Future(message = "La fecha programada debe ser futura")
     private LocalDateTime fechaProgramada;
 
-    @NotNull(message = "El id de recepcionista es obligatorio")
+    @Min(value = 10, message = "La duracion minima de la cita es 10 minutos")
+    @Max(value = 240, message = "La duracion maxima de la cita es 240 minutos")
+    private Integer duracionMinutos;
+
     private Long idUsuarioRecepcionista;
 
     @NotNull(message = "El id del servicio es obligatorio")

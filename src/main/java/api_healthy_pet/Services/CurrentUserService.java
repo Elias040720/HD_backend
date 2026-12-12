@@ -25,7 +25,7 @@ public class CurrentUserService {
             throw new UnauthorizedException("No hay un usuario autenticado");
         }
 
-        return usuarioRepository.findByCorreo(authentication.getName())
+        return usuarioRepository.findByCorreoIgnoreCase(authentication.getName())
                 .orElseThrow(() -> new UnauthorizedException("El usuario autenticado no existe"));
     }
 

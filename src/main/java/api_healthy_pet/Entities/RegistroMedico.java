@@ -34,12 +34,30 @@ public class RegistroMedico {
     @Column(name = "fecha", nullable = false)
     private LocalDateTime fecha;
 
-    @Column(name = "diagnostico")
+    @Column(name = "motivo_consulta", length = 2000)
+    private String motivoConsulta;
+
+    @Column(name = "sintomas", length = 2000)
+    private String sintomas;
+
+    @Column(name = "diagnostico", length = 2000)
     private String diagnostico;
+
+    @Column(name = "tratamiento", length = 2000)
+    private String tratamiento;
 
     @Column(name = "peso", nullable = false)
     private Double peso;
 
-    @Column(name = "observaciones")
+    @Column(name = "temperatura")
+    private Double temperatura;
+
+    @Column(name = "frecuencia_cardiaca")
+    private Integer frecuenciaCardiaca;
+
+    @Column(name = "frecuencia_respiratoria")
+    private Integer frecuenciaRespiratoria;
+
+    @Column(name = "observaciones", length = 2000)
     private String observaciones;
 }

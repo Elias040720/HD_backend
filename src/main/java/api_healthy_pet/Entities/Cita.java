@@ -36,7 +36,7 @@ public class Cita {
     @Column(name = "motivo", nullable = false)
     private String motivo;
 
-    @Column(name = "notas")
+    @Column(name = "notas", length = 2000)
     private String notas;
 
     @Enumerated(EnumType.STRING)
@@ -46,6 +46,12 @@ public class Cita {
 
     @Column(name = "fecha_programada", nullable = false)
     private LocalDateTime fechaProgramada;
+
+    @Column(name = "duracion_minutos", nullable = false)
+    private Integer duracionMinutos = 30;
+
+    @Column(name = "fecha_llegada")
+    private LocalDateTime fechaLlegada;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_usuario_recepcionista", nullable = false)
